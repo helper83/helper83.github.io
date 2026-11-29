@@ -1,11 +1,14 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.helper83.app",
       "sha256_cert_fingerprints": [
-        "D3:AF:EB:5D:69:DB:3D:6B:87:FA:5B:5F:95:86:DC:64:F9:AE:92:4C:4D:8B:AC:26:5F:A5:89:BC:07:5C:6E:9E"
+        "D3:AF:EB:5D:69:DB:3D:6B:87:FA:5B:5F:95:86:DC:64:F9:AE:92:4C:4D:8B:AC:26:5F:A5:89:BC:07:5C:6E:9E",
+        "15:8F:22:E7:1A:07:54:2B:3C:24:BA:74:CF:62:61:9C:56:C8:5E:E4:FB:DF:E1:55:9E:17:2F:4A:09:FD:47:E4"
       ]
     }
   }
