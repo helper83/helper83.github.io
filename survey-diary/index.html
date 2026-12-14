@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>취업지원서비스 수요조사</title>
+<meta name="claude:search" content="경기대학교 취업지원서비스 수요조사를 알리는 모바일 한 화면 안내 페이지. 토끼 캐릭터 카드뉴스 7장이 자동으로 넘어가고, 하단 버튼으로 3분 설문에 참여한다. 카카오톡 링크 공유용 랜딩 페이지다.">
+<meta property="og:title" content="3분이면, 커피 쿠폰 100%">
+<meta property="og:description" content="2027학년도 경기대학교 취업지원서비스 수요조사 · 추첨을 통한 400만원 상당 경품">
+<!-- 배포 후 아래 주소를 실제 배포 주소로 바꾸세요 (카카오톡 미리보기 이미지) -->
+<meta property="og:image" content="https://helper83.github.io/survey-diary/img/1.jpg">
+<style>
+/* 레이아웃: 한 화면 고정. 로고 / 카드(남는 높이) / 점 / 안내 / 버튼 */
+:root{--rest:330px;--cardsz:min(100vw,520px,calc(100dvh - var(--rest) - env(safe-area-inset-top) - env(safe-area-inset-bottom)));--ink:#1b1b1f;--bg:#f8f9fb;--card:#fff;--line:#e4e2ec;--mute:#5d5b68;--navy:#2d3b8c;--orange:#f08a2c;--peach:#fff1e0;--peach-ink:#9a4a00}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif}
+body{max-width:520px;margin:0 auto;height:100dvh;display:grid;grid-template-rows:auto var(--cardsz) auto 1fr}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(8px + env(safe-area-inset-top)) 20px 8px}
+.top img{display:block;height:30px;width:auto}
+.top .kgu{height:33px}
+.rail{width:var(--cardsz);justify-self:center;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;container-type:size}
+.rail::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:var(--bg)}
+.pic{position:relative;z-index:1;width:min(100cqw,100cqh);aspect-ratio:1/1}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.hit{position:absolute;left:32%;top:85%;width:36%;height:10%;border-radius:999px}
+.dots{display:flex;justify-content:center;gap:7px;padding:9px 0 3px}
+.dots button{width:7px;height:7px;border-radius:99px;border:0;background:var(--line);padding:0;cursor:pointer;transition:width .2s,background .2s}
+.dots button[aria-current="true"]{width:22px;background:var(--navy)}
+.dots button:focus-visible,.cta:focus-visible,.hit:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.pitch{text-align:center;margin:6px 16px 0;background:var(--card);border-radius:18px;padding:14px 18px 14px;box-shadow:0 1px 0 rgba(30,30,60,.04),0 6px 18px rgba(30,30,60,.06)}
+.pitch .from{font-size:12.5px;color:var(--mute);word-break:keep-all}
+.pitch .eye{font-size:13px;font-weight:800;color:var(--navy);margin-top:0;word-break:keep-all}
+.pitch h1{font-size:26px;line-height:1.25;font-weight:900;letter-spacing:-.5px;color:var(--ink);margin-top:6px;word-break:keep-all}
+.pitch .prize{font-size:16px;font-weight:800;color:var(--orange);margin-top:4px;word-break:keep-all}
+.ranks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.ranks li{background:var(--peach);border-radius:999px;padding:8px 2px;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;min-width:0}
+.ranks b{font-size:clamp(11px,3.2vw,13px);font-weight:900;color:var(--orange)}
+.ranks span{font-size:clamp(11px,3.2vw,13px);font-weight:800;color:var(--peach-ink)}
+.bonus{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ink);word-break:keep-all}
+.bonus b{font-size:10.5px;font-weight:900;letter-spacing:.5px;color:#fff;background:var(--navy);border-radius:6px;padding:3px 6px}
+.pitch .note{font-size:13px;color:var(--mute);margin-top:8px;word-break:keep-all}
+.perk{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.perk span{font-size:12px;font-weight:700;background:var(--peach);color:var(--peach-ink);border-radius:999px;padding:6px 10px;word-break:keep-all}
+.lower{display:flex;flex-direction:column;justify-content:center;min-height:0}
+.bar{display:flex;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:min(72%,300px);text-decoration:none;background:var(--navy);color:#fff;font-weight:900;font-size:18px;letter-spacing:.5px;padding:16px;border-radius:999px;box-shadow:0 8px 20px rgba(45,59,140,.28)}
+.cta b{color:#ffd9a8}
+@media (max-height:720px){.ranks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.ranks li{background:var(--peach);border-radius:999px;padding:8px 2px;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;min-width:0}
+.ranks b{font-size:clamp(11px,3.2vw,13px);font-weight:900;color:var(--orange)}
+.ranks span{font-size:clamp(11px,3.2vw,13px);font-weight:800;color:var(--peach-ink)}
+.bonus{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ink);word-break:keep-all}
+.bonus b{font-size:10.5px;font-weight:900;letter-spacing:.5px;color:#fff;background:var(--navy);border-radius:6px;padding:3px 6px}
+.pitch .note{display:none}.pitch h1{font-size:22px}}
+@media (max-height:760px){
+ :root{--rest:248px;--cardsz:min(100vw,520px,calc(100dvh - var(--rest) - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+ .top{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:6px}.top img{height:24px}.top .kgu{height:27px}
+ .dots{padding:6px 0 2px}
+ .pitch{margin-top:4px;padding:9px 12px 10px;border-radius:14px}
+ .pitch .eye{font-size:11.5px}
+ .pitch h1{font-size:20px;margin:2px 0 1px}
+ .pitch .prize{font-size:13.5px}
+ .ranks{margin-top:6px;gap:5px}.ranks li{padding:5px 2px}
+ .ranks b,.ranks span{font-size:11.5px}
+ .bonus{margin-top:5px;font-size:11.5px}.bonus b{font-size:9.5px;padding:2px 5px}
+ .bar{padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+ .cta{padding:12px;font-size:16px}
+}
+</style>
+</head>
+<body>
+<header class="top"><img src="img/logo-moel.png" alt="고용노동부"><img class="kgu" src="img/logo-kgu.png" alt="경기대학교"></header>
+
+<main class="rail" id="rail" aria-label="안내 카드 7장">
+  <section class="slide" style="--bgimg:url(img/1.jpg)"><div class="pic"><img src="img/1.jpg" alt="얼렁뚱땅: 완벽하려고 하지 말고 일단 뭐라도 해버리자. 취업을 준비하는 모든 청춘들에게, 잡끼가"></div></section>
+  <section class="slide" style="--bgimg:url(img/2.jpg)"><div class="pic"><img src="img/2.jpg" alt="버텨라. 취업은 그 뭐냐 언젠간 되는 거다"></div></section>
+  <section class="slide" style="--bgimg:url(img/3.jpg)"><div class="pic"><img src="img/3.jpg" alt="인생을 쩔쩔 매지 말고 일단 냅다 던져 보자"></div></section>
+  <section class="slide" style="--bgimg:url(img/4.jpg)"><div class="pic"><img src="img/4.jpg" alt="2027학년도 경기대학교 취업지원서비스 수요조사. 대상: 재학생, 졸업생(졸업예정자 포함), 지역청년. 약 3분"></div></section>
+  <section class="slide" style="--bgimg:url(img/5.jpg)"><div class="pic"><img src="img/5.jpg" alt="설문 응답만 해도 커피 기프티콘 2,000원 전원 지급. 프로그램 아이디어 제안 시 경품 추가 지급"></div></section>
+  <section class="slide" style="--bgimg:url(img/6.jpg)"><div class="pic"><img src="img/6.jpg" alt="2027년 프로그램 사전 신청 등록 시 프로그램 참여 우선권 제공과 GS편의점 5,000원 추가 지급"></div></section>
+  <section class="slide" style="--bgimg:url(img/7.jpg)"><div class="pic"><img src="img/7.jpg" alt="행복하자, 우리. 지금 신청하기"><a class="hit" id="hit" href="#" target="_blank" rel="noopener" aria-label="설문 시작하기"></a></div></section>
+</main>
+
+<nav class="dots" id="dots" aria-label="카드 이동"></nav>
+
+<div class="lower">
+<section class="pitch" aria-label="설문 소개">
+  <div class="eye">2027학년도 경기대학교 취업지원서비스 관련 수요조사</div>
+  <h1>3분이면, 커피 쿠폰 100%</h1>
+  <div class="prize">추첨을 통한 400만원 상당 경품 제공</div>
+  <ul class="ranks">
+    <li><b>1등</b><span>배민 3만원</span></li>
+    <li><b>2등</b><span>스벅 2만원</span></li>
+    <li><b>3등</b><span>GS 1만원</span></li>
+  </ul>
+  <div class="bonus"><b>BONUS</b>사전 신청 시 GS 5,000원권 추가 지급</div>
+</section>
+
+<div class="bar"><a class="cta" id="go" href="#" target="_blank" rel="noopener">설문 참여하기 <b>›</b></a></div>
+</div>
+
+<script>
+var SURVEY_URL = "https://kyonggi-career-survey-preview.mysticlute8.chatgpt.site";
+// 카드별 머무는 시간(ms). 글자 수가 많은 카드(4~6번)는 길게, 짧은 문구는 짧게.
+// 기준: 카드 읽는 속도 약 초당 12글자 + 장면 인식 0.8초, 최소 2.2초.
+var DWELL = [3000, 2400, 2400, 4200, 3800, 3600, 3500];
+
+var rail = document.getElementById("rail"), slides = rail.children, n = slides.length, dotsBox = document.getElementById("dots");
+["go","hit"].forEach(function(id){ document.getElementById(id).href = SURVEY_URL; });
+for (var i = 0; i < n; i++) {
+  (function(i){
+    var b = document.createElement("button");
+    b.setAttribute("aria-label", (i+1) + "번 카드로 이동");
+    b.addEventListener("click", function(){ go(i, true); });
+    dotsBox.appendChild(b);
+  })(i);
+}
+function cur(){ return Math.round(rail.scrollLeft / rail.clientWidth); }
+function paint(){ var c = cur(); for (var i = 0; i < n; i++) dotsBox.children[i].setAttribute("aria-current", i === c ? "true" : "false"); }
+function go(i, smooth){ rail.scrollTo({left: i * rail.clientWidth, behavior: smooth ? "smooth" : "auto"}); }
+
+var timer = null, settle = null, auto = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function schedule(){
+  clearTimeout(timer);
+  if (!auto) return;
+  timer = setTimeout(function(){ var nx = cur() + 1; go(nx % n, nx < n); }, DWELL[cur()] || 3000);
+}
+rail.addEventListener("scroll", function(){
+  paint(); clearTimeout(timer); clearTimeout(settle);
+  settle = setTimeout(schedule, 160);   // 스크롤이 멈추면 그 카드의 머무는 시간부터 다시 시작
+}, {passive:true});
+rail.addEventListener("touchstart", function(){ clearTimeout(timer); clearTimeout(settle); }, {passive:true});
+rail.addEventListener("touchend", function(){ settle = setTimeout(schedule, 600); }, {passive:true});
+document.addEventListener("keydown", function(e){
+  if (e.key === "ArrowRight") go(Math.min(cur()+1, n-1), true);
+  if (e.key === "ArrowLeft")  go(Math.max(cur()-1, 0), true);
+});
+paint(); schedule();
+</script>
+</body>
+</html>
